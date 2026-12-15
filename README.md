@@ -1,2 +1,44 @@
-# make-mauser-mighty-again
-stalker gamma mod fixing ap rounds
+# Make Mauser Mighty Again
+
+A small STALKER GAMMA addon that rebalances armor penetration (AP) for several rifle rounds, mainly to bring the 7.92x57 Mauser rounds in line with other steel-core ammo.
+
+## Installation
+
+1. Download `Ammo_AP_Rebalance_v1.0.0.zip`.
+2. Drag it into the left pane of Mod Organizer 2, or use "Install a new mod from an archive".
+3. Enable it and move it to the bottom of the left pane so it overrides other ammo and ballistics mods.
+
+## Changes (v1.0.0)
+
+AP is `k_ap` × 1000 (for example, `k_ap = 0.080` is AP 80). Values are in the game's AP scale.
+
+| Ammo | Section | Old AP | New AP |
+|---|---|---|---|
+| 7.62x39 FMJ | `ammo_7.62x39_fmj` | 30 | 26 |
+| 7.62x51 NATO ball | `ammo_7.62x51_fmj` | 34 | 32 |
+| 7.92x57 FMJ | `ammo_7.92x33_fmj` | 27 | 33 |
+| 7.62x54 7N1 | `ammo_7.62x54_7h1` | 30 | 40 |
+| 7.62x39 M43 | `ammo_7.62x39_ap` | 55 | 42 |
+| 7.92x57 AP | `ammo_7.92x33_ap` | 39 | 55 |
+| 7.62x54 7N14 | `ammo_7.62x54_7h14` | 45 | 64 |
+| 7.62x54 AP | `ammo_7.62x54_ap` | 80 | 68 |
+| 7.62x51 NATO AP | `ammo_7.62x51_ap` | 62 | 80 |
+| 7.62x54 PP | `ammo_pkm_100` | 37 | 28 |
+| 5.45x39 AP | `ammo_5.45x39_ap` | 47 | 55 |
+| 5.56x45 AP | `ammo_5.56x45_ap` | 52 | 65 |
+
+Notes:
+- The 7.92x57 rounds use the `7.92x33` section names in GAMMA.
+- Only the tungsten-style NATO AP (80) beats the strongest exoskeleton (78).
+
+## Compatibility
+
+Uses DLTX (`mod_system_*.ltx`), so it should work alongside other mods that don't edit the same ammo sections. Load it after them.
+
+## Tuning
+
+Edit `gamedata/configs/mod_system_ammo_ap_rebalance.ltx` and change the `k_ap` values.
+
+## Status
+
+Untested in-game. Feedback and fixes are welcome.
